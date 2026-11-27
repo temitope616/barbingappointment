@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Dashboard</title>
+  <meta name="robots" content="noindex">
+  <script>try{var t=localStorage.getItem('admin-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <div class="login" id="login">
+    <form class="login-card" id="loginForm">
+      <span class="brand-mark">✂</span>
+      <h1>Shop dashboard</h1>
+      <p class="muted">Sign in to manage bookings and your site.</p>
+      <input type="password" name="password" placeholder="Password" autofocus required>
+      <button class="btn">Sign in</button>
+      <p class="err" id="loginErr"></p>
+    </form>
+  </div>
+
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <div class="side-brand"><span class="brand-mark" id="brandMark">K</span><div><strong id="shopName">Shop</strong><span class="mono muted">Admin</span></div></div>
+      <nav id="sideNav">
+        <a data-view="overview" class="on"><i>◰</i>Overview</a>
+        <a data-view="bookings"><i>☰</i>Bookings <span class="badge" id="navBadge"></span></a>
+        <span class="side-label mono">Website</span>
+        <a data-view="content"><i>¶</i>Page text & layout</a>
+        <a data-view="shop"><i>⌂</i>Shop, hours & photos</a>
+        <a data-view="services"><i>✂</i>Services & prices</a>
+        <a data-view="gallery"><i>▦</i>Portfolio</a>
+        <a data-view="reviews"><i>❝</i>Reviews</a>
+        <a data-view="settings"><i>⚙</i>Booking rules</a>
+      </nav>
+      <div class="side-foot">
+        <a href="/" target="_blank" class="btn btn-ghost btn-sm">View live site ↗</a>
+        <div class="side-row">
+          <button class="linkish" id="logout">Sign out</button>
+          <button class="theme-btn" id="themeBtn" aria-label="Toggle light / dark mode">◐</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <button class="burger" id="burger" aria-label="Menu">☰</button>
+        <div>
+          <h2 id="viewTitle">Overview</h2>
+          <span class="muted small" id="todayLabel"></span>
+        </div>
+        <div class="top-actions">
+          <span class="dirty" id="dirty" hidden>Unsaved changes</span>
+          <button class="btn" id="saveBtn" hidden>Save changes</button>
+        </div>
+      </header>
+
+      <div id="banners"></div>
+
+      <section class="view" data-view="overview">
+        <div class="kpis" id="kpis"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Today's chair</h3><span class="mono muted" id="todayCount"></span></div>
+            <div id="todayList" class="timeline"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Next 14 days</h3><span class="mono muted">bookings / day</span></div>
+            <div class="bars" id="bars"></div>
+            <div class="card-head" style="margin-top:28px"><h3>Top services</h3><span class="mono muted">last 30 days</span></div>
+            <div id="topServices"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="bookings" hidden>
+        <div class="toolbar">
+          <div class="tabs" id="bkTabs">
+            <button data-f="upcoming" class="on">Upcoming</button>
+            <button data-f="today">Today</button>
+            <button data-f="past">Past</button>
+            <button data-f="cancelled">Cancelled</button>
+            <button data-f="all">All</button>
+          </div>
+          <input type="search" id="bkSearch" placeholder="Search name, phone, ref…">
+        </div>
+        <div class="card flush"><div class="table-wrap"><table class="table" id="bkTable"></table></div></div>
+      </section>
+
+      <section class="view" data-view="content" hidden>
+        <p class="hint">Every heading, button and label on the website. Edit, then hit <b>Save changes</b>.</p>
+        <div class="grid-2">
+          <div id="copyForm"></div>
+          <div>
+            <div class="card">
+              <div class="card-head"><h3>Sections on the home page</h3></div>
+              <div id="sectionToggles" class="toggles"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Website theme</h3></div>
+              <p class="hint" style="margin-bottom:12px">What visitors see first. They can still switch with the ☾ button.</p>
+              <div class="seg" id="themeDefault">
+                <button data-v="system">Match device</button><button data-v="dark">Dark</button><button data-v="light">Light</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="services" hidden>
+        <p class="hint">Changes show on the price list and booking page after you save. Hide a service to take it off the site without deleting it.</p>
+        <div id="svcList" class="stack"></div>
+        <button class="btn btn-ghost" id="addSvc">+ Add service</button>
+      </section>
+
+      <section class="view" data-view="gallery" hidden>
+        <div class="toolbar">
+          <p class="hint" style="margin:0">Upload photos of your work. Use the arrows to reorder — the first 6 look best.</p>
+          <label class="btn">Upload photos<input type="file" id="galUpload" accept="image/*" multiple hidden></label>
+        </div>
+        <div class="gal-grid" id="galGrid"></div>
+      </section>
+
+      <section class="view" data-view="shop" hidden>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Shop details</h3></div>
+            <div class="form" id="shopForm"></div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-head"><h3>Opening hours</h3></div>
+              <div id="hoursForm" class="hours-form"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Photos</h3></div>
+              <div class="img-pick" id="imgPick"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="reviews" hidden>
+        <div id="revList" class="stack"></div>
+        <button class="btn btn-ghost" id="addRev">+ Add review</button>
+      </section>
+
+      <section class="view" data-view="settings" hidden>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Booking rules</h3></div>
+            <div class="form" id="setForm"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Days off</h3><span class="mono muted">holidays, sick days</span></div>
+            <div class="row"><input type="date" id="blockDate"><button class="btn btn-sm" id="addBlock">Block day</button></div>
+            <div id="blockList" class="chips"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

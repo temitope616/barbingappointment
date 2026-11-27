@@ -1,0 +1,101 @@
+{
+  "shop": {
+    "name": "Kingsway Barbers",
+    "established": "2016",
+    "tagline": "Precision cuts. Honest prices. No rush.",
+    "heroLine": "Sharp work for people who notice the details.",
+    "about": "I've been cutting hair for over a decade — started in my uncle's chair in Surulere, now running my own shop. Every client gets a proper consultation, a hot towel, and a cut built around how your hair actually grows. Walk in looking tired, walk out looking like you meant it.",
+    "barberName": "Daniel Okafor",
+    "phone": "+234 803 000 0000",
+    "whatsapp": "2348030000000",
+    "email": "book@kingswaybarbers.ng",
+    "address": "12 Admiralty Way, Lekki Phase 1",
+    "city": "Lagos",
+    "instagram": "kingswaybarbers",
+    "heroImage": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1800&q=80&auto=format&fit=crop",
+    "aboutImage": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=1200&q=80&auto=format&fit=crop",
+    "currency": "₦",
+    "hours": {
+      "mon": { "open": "09:00", "close": "19:00", "closed": false },
+      "tue": { "open": "09:00", "close": "19:00", "closed": false },
+      "wed": { "open": "09:00", "close": "19:00", "closed": false },
+      "thu": { "open": "09:00", "close": "20:00", "closed": false },
+      "fri": { "open": "09:00", "close": "20:00", "closed": false },
+      "sat": { "open": "08:00", "close": "18:00", "closed": false },
+      "sun": { "open": "13:00", "close": "18:00", "closed": true }
+    }
+  },
+  "copy": {
+    "navServices": "Services",
+    "navWork": "Work",
+    "navAbout": "About",
+    "navVisit": "Visit",
+    "navCta": "Book appointment",
+    "heroCtaPrimary": "Book an appointment",
+    "heroCtaSecondary": "See prices",
+    "ratingLabel": "Rating",
+    "ratingValue": "4.9 / 5",
+    "ratingNote": "from 380+ clients",
+    "servicesTitle": "The menu",
+    "servicesIntro": "Every service includes a consultation and hot towel. Prices are final — no surprises when you pay.",
+    "workTitle": "Recent work",
+    "workIntro": "Straight from the chair. More on Instagram",
+    "aboutTitle": "Behind the chair",
+    "aboutRole": "Owner & Head Barber",
+    "stat1Value": "10+",
+    "stat1Label": "Years cutting",
+    "stat2Value": "12k",
+    "stat2Label": "Cuts done",
+    "stat3Value": "1",
+    "stat3Label": "Chair, no rush",
+    "reviewsTitle": "What clients say",
+    "ctaTitle": "Ready for a fresh cut?",
+    "ctaText": "Pick a time that suits you. It takes about 30 seconds and you'll get a booking reference straight away.",
+    "visitTitle": "Come through",
+    "directionsLabel": "Get directions",
+    "footerNote": "Appointments preferred · Walk-ins when the chair's free",
+    "bookTitle": "Book your chair",
+    "bookIntro": "Choose a service, pick a time, done. You'll get a booking reference straight away.",
+    "bookNote": "Pay in the shop — cash or transfer. Need to cancel? Just call — no fees with 2 hours' notice.",
+    "confirmTitle": "You're booked in."
+  },
+  "sections": {
+    "services": true,
+    "work": true,
+    "about": true,
+    "reviews": true,
+    "cta": true,
+    "visit": true
+  },
+  "theme": {
+    "default": "system"
+  },
+  "services": [
+    { "id": "s1", "name": "Signature Cut", "desc": "Consultation, cut, wash, hot towel finish and style.", "price": 10000, "duration": 45, "category": "Hair", "active": true },
+    { "id": "s2", "name": "Skin Fade", "desc": "Bald to blended, any length on top. Razor-finished edges.", "price": 8000, "duration": 45, "category": "Hair", "active": true },
+    { "id": "s3", "name": "Cut & Beard", "desc": "Full haircut plus beard shape, line-up and hot towel.", "price": 13000, "duration": 60, "category": "Combo", "active": true },
+    { "id": "s4", "name": "Beard Trim & Line-up", "desc": "Shape, trim and crisp razor line. Beard oil finish.", "price": 5000, "duration": 30, "category": "Beard", "active": true },
+    { "id": "s5", "name": "Hot Towel Shave", "desc": "Traditional straight-razor shave with pre-shave oil and balm.", "price": 7000, "duration": 30, "category": "Beard", "active": true },
+    { "id": "s6", "name": "Kids Cut (under 12)", "desc": "Patient, quick and clean. Parents welcome to stay.", "price": 5000, "duration": 30, "category": "Hair", "active": true }
+  ],
+  "gallery": [
+    { "id": "g1", "src": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=80&auto=format&fit=crop", "caption": "Mid fade, textured crop" },
+    { "id": "g2", "src": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=80&auto=format&fit=crop", "caption": "Beard sculpt & line-up" },
+    { "id": "g3", "src": "https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=900&q=80&auto=format&fit=crop", "caption": "Classic taper" },
+    { "id": "g4", "src": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=900&q=80&auto=format&fit=crop", "caption": "The chair" },
+    { "id": "g5", "src": "https://images.unsplash.com/photo-1532710093739-9470acff878f?w=900&q=80&auto=format&fit=crop", "caption": "Scissor work on top" },
+    { "id": "g6", "src": "https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=900&q=80&auto=format&fit=crop", "caption": "Straight razor finish" }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Tunde A.", "text": "Been going to Daniel for three years. Never once had to explain what I want twice.", "rating": 5 },
+    { "id": "t2", "name": "Chidi O.", "text": "Booked at 9pm, sat in the chair at 10am. Cleanest fade I've had in Lagos.", "rating": 5 },
+    { "id": "t3", "name": "Mrs. Bello", "text": "Took my son for his first proper cut. Patient, funny, and the cut was spot on.", "rating": 5 }
+  ],
+  "settings": {
+    "slotInterval": 15,
+    "minNoticeMin": 60,
+    "bookingWindowDays": 30,
+    "timezone": "Africa/Lagos"
+  },
+  "blockedDates": []
+}
