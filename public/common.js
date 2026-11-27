@@ -44,5 +44,13 @@ window.B = (() => {
   if (nav && !nav.classList.contains('solid')) addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
   bindToggle();
 
+  const menuBtn = document.querySelector('[data-menu-toggle]');
+  if (nav && menuBtn) {
+    const setMenu = (open) => { nav.classList.toggle('menu-open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+    menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('menu-open')));
+    nav.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  }
+
   return { $, esc, DAYS, ymd, fmt12, money, loadSite };
 })();
